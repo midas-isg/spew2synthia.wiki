@@ -1,3 +1,4 @@
+Table of Contents
 - [[Overview|Home]]
 - [Terminology](https://github.com/midas-isg/spew2synthia/wiki/Terminology)
 - [[How it work|spew2synthia]]
