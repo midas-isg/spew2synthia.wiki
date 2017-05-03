@@ -36,4 +36,11 @@ NOTE: There are duplicate variables in SPEW.US Person so that the rows of the be
 |school_id|sp_school_id|
 |workplace_id|sp_work_id|
 
-Note: For the Synthia sporder variable, there is no information in SPEW.US to be able to translate to the variable so that the tool generates starting from 1 and counting up for people who live in the same household (the same SYNTHETIC_HID).
+For the Synthia Person sporder variable, there is no information in SPEW.US to be able to translate to the variable so that the tool has to generate it as the table below.
+
+**Table: the Synthia variable required generation**
+
+|Synthia Person variable|Translation
+|:--|:--
+|sporder|starting from 1 and counting up for people who live in the same household (the same SYNTHETIC_HID)
+
