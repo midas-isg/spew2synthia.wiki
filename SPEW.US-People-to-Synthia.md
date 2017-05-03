@@ -1,4 +1,4 @@
-# SPEW.US People Record Types to Synthia Record Types
+# SPEW.US People to Synthia People and Households
 [SPEW.US People version 1.2.0](https://github.com/midas-isg/data-format-repository/wiki/SPEW.US-File-Formats#spewus-person-file-format) contains not only full person information but also full housing information. As a result, SPEW.US People were translated into Synthia [People](https://github.com/midas-isg/data-format-repository/wiki/Synthia-File-Formats#synthia-person-file-format) and [Households](https://github.com/midas-isg/data-format-repository/wiki/Synthia-File-Formats#synthia-household-file-format). Note that even if people indicate that they live in group quarters in the census, SPEW loses that information and puts them in a household.
 
 **Table: SPEW.US Person variables that can be used without any translation to Synthia Person and Household variables**
