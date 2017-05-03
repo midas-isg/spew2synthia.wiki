@@ -1,6 +1,7 @@
-# Issues of SPEW.US with PHIL
+# Issues of SPEW.US version 1.2.0 with PHIL
 
-The below diagram summarizes The issues of translation of [[Record Types|Terminology#record-type]] of [[SPEW.US|Terminology#spewus]] into [[Synthia|Terminology#synthia]] Record Types to be used by [[PHIL|Terminology#phil]].
+
+The below diagram summarizes The issues of translation of [[Record Types|Terminology#record-type]] from [[SPEW.US|Terminology#spewus]] into [[Synthia|Terminology#synthia]] to be used by [[PHIL|Terminology#phil]].
 
 
 |![SPEW.US to Synthia](https://docs.google.com/drawings/d/15LWybiXv2XNz0W4Sxaqwe4RmKTRfyb1QZK3XErNiwuE/pub?w=1413&h=255) <img align="right" src="https://docs.google.com/drawings/d/1Cl1WBoctX2XD52yoitW3g8V2yO8tM-IV23LupByJhHI/pub?w=410&h=110">|
@@ -9,27 +10,33 @@ The below diagram summarizes The issues of translation of [[Record Types|Termino
 
 
 ## SPEW.US People to Synthia
-SPEW.US People Record Types are translated into:
+[SPEW.US People](https://github.com/midas-isg/data-format-repository/wiki/SPEW.US-File-Formats#spewus-person-file-format) Record Types are translated into:
 
-|Synthia Record Type|Status
+|Synthia|Status
 |:---|:---
-|People|Invalid: PHIL cannot accept students older than 19 but SPEW.US contains such records. To allow PHIL to run, the current version remove those people out of the population.
-Group Quarters People|Satisfactory
-|Households|Improvable: Even if SPEW.US lack of block group information but it is acceptable for PHIL.
-|Group Quarters|Improvable: Even if SPEW.US lack of Group Quarters Type but it is acceptable for PHIL.
+|[People](https://github.com/midas-isg/data-format-repository/wiki/Synthia-File-Formats#synthia-person-file-format)|Improvable: Even if SPEW.US lacks of **block group** information but this is acceptable for PHIL.
+|[Group Quarters People](https://github.com/midas-isg/data-format-repository/wiki/Synthia-File-Formats#synthia-group-quarters-people-file-format)|Improvable: Even if SPEW.US does not classify **people who live in a Group Quarters unit** from people who live in a household but this is acceptable for PHIL.
+|[Households](https://github.com/midas-isg/data-format-repository/wiki/Synthia-File-Formats#synthia-household-file-format)|Improvable: Even if SPEW.US lacks of **block group** information but this is acceptable for PHIL.
+|[Group Quarters](https://github.com/midas-isg/data-format-repository/wiki/Synthia-File-Formats#synthia-group-quarters-file-format)|Improvable: Even if SPEW.US puts **Group Quarters units** as households but this is acceptable for PHIL.
 
-For more details how SPEW.US People classified into different Synthia Record Types, see [[SPEW.US People to Synthia|SPEW.US-People-to-Synthia]].
+For more details how SPEW.US People are classified and translated into different Synthia Record Types, see [[SPEW.US People to Synthia|SPEW.US-People-to-Synthia]].
 
 ## SPEW.US Schools to Synthia
 SPEW.US Public and Private School Record Types are translated into:
 
-|Synthia Record Type|Status
+|Synthia|Status
 |:---|:---
-|Schools|Improvable: Even if SPEW.US Private Schools lack of geographic information but it is acceptable for PHIL.
+|[Schools](https://github.com/midas-isg/data-format-repository/wiki/Synthia-File-Formats#synthia-school-file-format)|Improvable: Even if SPEW.US Private Schools lack of geographic information and but this is acceptable for PHIL. PHIL does not use any of school address, number of students in different levels, NCES information, and state + county FIPS code at all so that their values can be empty.
+
+For more details how SPEW.US Public and Private Schools are translated into Synthia Record Types, see [[SPEW.US Schools and Workplaces to Synthia|SPEW.US-Schools-and-Workplaces-to-Synthia]].
 
 ## SPEW.US Workplaces to Synthia
 SPEW.US Workplace Record Types are translated into:
 
-|Synthia Record Type|Status
+|Synthia|Status
 |:---|:---
-|Workplaces|Satisfactory
+|[Workplaces](https://github.com/midas-isg/data-format-repository/wiki/Synthia-File-Formats#synthia-workplace-file-format)|Satisfactory
+
+For more details how SPEW.US Workplaces are translated into Synthia Record Types, see [[SPEW.US Schools and Workplaces to Synthia|SPEW.US-Schools-and-Workplaces-to-Synthia]].
+
+We are tracking the issues at [SPEW/SDS Translator Issues List](https://docs.google.com/document/d/1DqYZLGccCx-ivIZelpU3hRHm80NO_okmPYYNlSAth7g)
