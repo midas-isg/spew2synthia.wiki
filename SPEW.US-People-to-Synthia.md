@@ -5,7 +5,7 @@
 
 NOTE: There are duplicate variables in SPEW.US Person so that the rows of the below table are ordered by the exact order of the columns of SPEW.US Person files for identification.
 
-|SPEW.US Person variable|Synthia Person variable|Synthia Household variable
+|[SPEW.US Person](https://github.com/midas-isg/data-format-repository/wiki/SPEW.US-File-Formats#spewus-person-file-format) variable (source)|[Synthia Person](https://github.com/midas-isg/data-format-repository/wiki/Synthia-File-Formats#synthia-person-file-format) variable (destination)|[Synthia Household](https://github.com/midas-isg/data-format-repository/wiki/Synthia-File-Formats#synthia-household-file-format) variable (destination)
 |:---|:---|:---
 |RT||
 |TYPE|(not used however TYPE can classify the record into People or Group Quarters People)|(not used however TYPE can classify the record into Households or Group Quarters)
@@ -40,7 +40,7 @@ For the Synthia Person sporder variable, there is no information in SPEW.US to b
 
 **Table: the Synthia variable required generation**
 
-|Synthia Person variable|Translation
+|[Synthia Person](https://github.com/midas-isg/data-format-repository/wiki/Synthia-File-Formats#synthia-person-file-format) variable (destination)|Translation
 |:--|:--
 |sporder|starting from 1 and counting up for people who live in the same household (the same SYNTHETIC_HID)
 
