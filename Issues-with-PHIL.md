@@ -4,9 +4,9 @@
 The below diagram summarizes The issues of translation of [[Record Types|Terminology#record-type]] from [[SPEW.US|Terminology#spewus]] into [[Synthia|Terminology#synthia]] to be used by [[PHIL|Terminology#phil]].
 
 
-|![SPEW.US to Synthia](https://docs.google.com/drawings/d/15LWybiXv2XNz0W4Sxaqwe4RmKTRfyb1QZK3XErNiwuE/pub?w=1413&h=255) <img align="right" src="https://docs.google.com/drawings/d/1Cl1WBoctX2XD52yoitW3g8V2yO8tM-IV23LupByJhHI/pub?w=410&h=110">|
-|:---|
-|**Figure: Issues of SPEW.US Record Types to Synthia Record Types to be used by PHIL**|
+| ![SPEW.US to Synthia](https://docs.google.com/drawings/d/15LWybiXv2XNz0W4Sxaqwe4RmKTRfyb1QZK3XErNiwuE/pub?w=1253&h=671)
+|:---
+|**Figure: Issues of SPEW.US Record Types to Synthia Record Types to be used by PHIL**
 
 
 ## SPEW.US People to Synthia
