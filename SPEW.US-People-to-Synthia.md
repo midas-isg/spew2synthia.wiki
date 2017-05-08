@@ -1,46 +1,92 @@
 # SPEW.US People to Synthia People and Households
 [SPEW.US People version 1.2.0](https://github.com/midas-isg/data-format-repository/wiki/SPEW.US-File-Formats#spewus-person-file-format) contains not only full person information but also full housing information. As a result, SPEW.US People were translated into Synthia [People](https://github.com/midas-isg/data-format-repository/wiki/Synthia-File-Formats#synthia-person-file-format) and [Households](https://github.com/midas-isg/data-format-repository/wiki/Synthia-File-Formats#synthia-household-file-format). Note that even if people indicate that they live in group quarters in the census, SPEW loses that information and puts them in a household.
 
-**Table: SPEW.US Person variables that can be used without any translation to Synthia Person and Household variables**
+**Table: SPEW.US Person to Synthia Person and Household conversion rules**
 
-NOTE: There are duplicate variables in SPEW.US Person so that the rows of the below table are ordered by the exact order of the columns of SPEW.US Person files for identification.
+<table class="waffle" cellspacing="0" cellpadding="0"><thead><tr><th class="row-header"></th><th id="1485576084C0" style="width:84px" class="column-headers-background">A</th><th id="1485576084C1" style="width:257px" class="column-headers-background">B</th><th class="freezebar-cell frozen-column-cell freezebar-vertical-handle"></th><th id="1485576084C2" style="width:72px" class="column-headers-background">C</th><th id="1485576084C3" style="width:244px" class="column-headers-background">D</th><th id="1485576084C4" style="width:212px" class="column-headers-background">E</th><th id="1485576084C5" style="width:70px" class="column-headers-background">F</th><th id="1485576084C6" style="width:255px" class="column-headers-background">G</th><th id="1485576084C7" style="width:221px" class="column-headers-background">H</th><th id="1485576084C8" style="width:234px" class="column-headers-background">I</th></tr></thead><tbody><tr style='height:20px;'><th id="1485576084R0" style="height: 20px;" class="row-headers-background"><div class="row-header-wrapper" style="line-height: 20px;">1</div></th><td class="s0" dir="ltr" colspan="2">SPEW.US Person (Source)</td><td class="freezebar-cell"></td><td class="s0" dir="ltr" colspan="3">Synthia Person (Destination)</td><td class="s0" dir="ltr" colspan="3"> Synthia Household (Destination)</td><td class="s1" dir="ltr" rowspan="2">Notes</td></tr><tr style='height:20px;'><th id="1485576084R1" style="height: 20px;" class="row-headers-background"><div class="row-header-wrapper" style="line-height: 20px;">2</div></th><td class="s1" dir="ltr">variable</td><td class="s0" dir="ltr">Definition of variable from SPEW</td><td class="freezebar-cell"></td><td class="s1" dir="ltr">variable</td><td class="s1" dir="ltr">Definition of varialble from Synthia</td><td class="s0" dir="ltr">Definition of variable from SPEW</td><td class="s1" dir="ltr">variable</td><td class="s1" dir="ltr">Definition of varialble from Synthia</td><td class="s0" dir="ltr">Translation to Synthia Household</td></tr><tr><th style="height:3px" class="freezebar-cell freezebar-horizontal-handle"></th><td class="freezebar-cell"></td><td class="freezebar-cell"></td><td class="freezebar-cell"></td><td class="freezebar-cell"></td><td class="freezebar-cell"></td><td class="freezebar-cell"></td><td class="freezebar-cell"></td><td class="freezebar-cell"></td><td class="freezebar-cell"></td><td class="freezebar-cell"></td></tr><tr style='height:20px;'><th id="1485576084R3" style="height: 20px;" class="row-headers-background"><div class="row-header-wrapper" style="line-height: 20px;">4</div></th><td class="s2" dir="ltr">SERIALNO</td><td class="s3" dir="ltr">SPEW documenation refers to the ACS definition. The ACS definition is: Housing unit/GQ person serial number:<br>• 0000001 ⋯ 9999999 ≝ Unique identifier</td><td class="freezebar-cell"></td><td class="s2" dir="ltr">serialno</td><td class="s4" dir="ltr">The original PUMS serial number (unique identifier). This code is used to link persons in the synth_people.txt file to the pums_p.txt file.</td><td class="s3" dir="ltr">Using SPEW value as is</td><td class="s2" dir="ltr">serialno</td><td class="s4" dir="ltr">This is the PUMS standard serialno field, which is the PUMS unique identifier for households within states.</td><td class="s3" dir="ltr">Using SPEW value as is</td><td class="s5" dir="ltr">According to SPEW documentation, SERIALNO is person serial number (not household serial number)<br><br>According to the data, SPEW removed leading 0 while Synthia contained 13-digit number in some records</td></tr><tr style='height:20px;'><th id="1485576084R4" style="height: 20px;" class="row-headers-background"><div class="row-header-wrapper" style="line-height: 20px;">5</div></th><td class="s2" dir="ltr">HINCP</td><td class="s3" dir="ltr">SPEW documenation refers to the ACS definition. The ACS definition is: Household income (past 12 months):<br>• bbbbbbbbb ≝ N/A(GQ/vacant)<br>• 000000000 ≝  No household income<br>• -00059999 ≝  Loss of -$59,999 or more<br>• -00000001⋯-00059998 ≝  Loss of $1 to -$59,998<br>• 000000001 ≝  $1 or Break even<br>• 000000002⋯999999999 ≝  Total household income in dollars</td><td class="freezebar-cell"></td><td class="s6"></td><td class="s6"></td><td class="s7"></td><td class="s2" dir="ltr">hh_income</td><td class="s4" dir="ltr">The household income. PUMS Description: Household income (past 12 months). PUMS original variable name: <span style="font-weight:bold;">HINCP</span>:
+• bbbbbbbbb ≝ N/A(GQ/vacant)
+<span style="text-decoration:line-through;">• 000000000 ≝  No household income
+</span>• -00059999 ≝  Loss of -$59,999 or more
+<span style="text-decoration:line-through;">• -00000001⋯-00059998 ≝  Loss of $1 to -$59,998
+</span>• 000000001 ≝  $1 or Break even
+• 000000002⋯999999999 ≝  Total household income in dollars</td><td class="s3" dir="ltr">Using SPEW value as is</td><td class="s5" dir="ltr">We found inconsistencies in the Synthia documentation for this variable. For example, the 2010 Synthia ecosystems, people exist with incomes in the range of 0 to -59999.  However, income in this category doesn&#39;t exist in the Synthia documentation.  We assume that hh_income is the same as SPEW HINCP.
 
-|[SPEW.US Person](https://github.com/midas-isg/data-format-repository/wiki/SPEW.US-File-Formats#spewus-person-file-format) variable (source)|[Synthia Person](https://github.com/midas-isg/data-format-repository/wiki/Synthia-File-Formats#synthia-person-file-format) variable (destination)|[Synthia Household](https://github.com/midas-isg/data-format-repository/wiki/Synthia-File-Formats#synthia-household-file-format) variable (destination)
-|:---|:---|:---
-|RT||
-|TYPE|(not used however TYPE can classify the record into People or Group Quarters People)|(not used however TYPE can classify the record into Households or Group Quarters)
-|SERIALNO|serialno|serialno
-|puma_id||
-|HINCP||hh_income
-|NP||hh_size
-|place_id|stcotrbg|stcotrbg
-|SYNTHETIC_HID|sp_hh_id|sp_id
-|longitude||longitude
-|latitude||latitude
-|RT||
-|puma_id||
-|ST||
-|SEX|sex|
-|AGEP|age|hh_age
-|SCH||
-|SCHG||
-|RELP|relate|(only the record with RELP=0 (Reference person) is used to translate into Households. The rests are ignored)
-|HISP||
-|ESR||
-|PINCP||
-|NATIVITY||
-|OCCP||
-|POBP||
-|RAC1P|race|hh_race
-|SYNTHETIC_PID|sp_id|
-|school_id|sp_school_id|
-|workplace_id|sp_work_id|
+The values that we think they should be included but are not in Synthia documentation are documented as <span style="text-decoration:line-through;">strikethrough</span> in the Synthia definition column.</td></tr><tr style='height:20px;'><th id="1485576084R5" style="height: 20px;" class="row-headers-background"><div class="row-header-wrapper" style="line-height: 20px;">6</div></th><td class="s2" dir="ltr">NP</td><td class="s3" dir="ltr">SPEW documenation refers to the ACS definition. The ACS definition is: Number of person records following this housing record:<br>• 00  ≝ Vacant unit<br>• 01 ≝ One person record (one person in household or any person in group quarters)<br>• 02⋯20 ≝ Number of person records (number of persons in household)</td><td class="freezebar-cell"></td><td class="s6"></td><td class="s6"></td><td class="s7"></td><td class="s2" dir="ltr">hh_size</td><td class="s4" dir="ltr">The number of persons in the household. PUMS Description: Number of person records following. PUMS original variable name: <span style="font-weight:bold;">NP</span>. The code is exact match to SPEW NP:
+• 00  ≝ Vacant unit
+• 01 ≝ One person record (one person in household or any person in group quarters)
+• 02⋯20 ≝ Number of person records (number of persons in household)</td><td class="s3" dir="ltr">Using SPEW value as is</td><td class="s5" dir="ltr">Satisfactory translation<br><br>According to the data, both SPEW and Synthia removed leading 0, e.g. they used 1 instead of 01.</td></tr><tr style='height:20px;'><th id="1485576084R6" style="height: 20px;" class="row-headers-background"><div class="row-header-wrapper" style="line-height: 20px;">7</div></th><td class="s2" dir="ltr">place_id</td><td class="s3" dir="ltr">United States Tract ID, defined by US Census. Concatenation of columns STATEFP, COUNTYFP, and TRACECE of the following table [usa_geography](http://data.olympus.psc.edu/syneco/spew_1.2.0/geographies/usa_lookup.csv)</td><td class="freezebar-cell"></td><td class="s2" dir="ltr">stcotrbg</td><td class="s4" dir="ltr">The state, county, tract, and block group FIPS code of the person</td><td class="s3" dir="ltr">Using SPEW value as is</td><td class="s2" dir="ltr">stcotrbg</td><td class="s4" dir="ltr">The state, county, tract, and block group FIPS code of the household.</td><td class="s3" dir="ltr">Using SPEW value as is</td><td class="s5" dir="ltr">SPEW contains no block group code.</td></tr><tr style='height:20px;'><th id="1485576084R7" style="height: 20px;" class="row-headers-background"><div class="row-header-wrapper" style="line-height: 20px;">8</div></th><td class="s2" dir="ltr">SYNTHETIC_HID</td><td class="s3" dir="ltr">Household ID. Links household and person files.</td><td class="freezebar-cell"></td><td class="s2" dir="ltr">sp_hh_id</td><td class="s4" dir="ltr">Identifies the household in which the person resides. This identifier links to the sp_id field in the synthi_households.txt file.	</td><td class="s3" dir="ltr">Using SPEW value as is</td><td class="s2" dir="ltr">sp_id</td><td class="s4" dir="ltr">A numeric identifier that uniquely identifies households, persons, schools, workplaces, group quarters locations and group quarters residents throughout the entire 2010 U.S. Synthetic Population.</td><td class="s3" dir="ltr">Using SPEW value as is</td><td class="s4" dir="ltr">Satisfactory translation</td></tr><tr style='height:20px;'><th id="1485576084R8" style="height: 20px;" class="row-headers-background"><div class="row-header-wrapper" style="line-height: 20px;">9</div></th><td class="s2" dir="ltr">longitude</td><td class="s3" dir="ltr">longitude in WGS 84 format</td><td class="freezebar-cell"></td><td class="s6"></td><td class="s6"></td><td class="s7"></td><td class="s2" dir="ltr">longitude</td><td class="s4" dir="ltr">The longitude of the household, based on geocoding.</td><td class="s3" dir="ltr">Using SPEW value as is</td><td class="s5" dir="ltr">We assumed they are the same format</td></tr><tr style='height:20px;'><th id="1485576084R9" style="height: 20px;" class="row-headers-background"><div class="row-header-wrapper" style="line-height: 20px;">10</div></th><td class="s2" dir="ltr">latitude</td><td class="s3" dir="ltr">latitude in WGS 84 format</td><td class="freezebar-cell"></td><td class="s6"></td><td class="s6"></td><td class="s7"></td><td class="s2" dir="ltr">latitude</td><td class="s4" dir="ltr">The latitude  of the household, based on geocoding.</td><td class="s3" dir="ltr">Using SPEW value as is</td><td class="s5" dir="ltr">We assumed they are the same format</td></tr><tr style='height:20px;'><th id="1485576084R10" style="height: 20px;" class="row-headers-background"><div class="row-header-wrapper" style="line-height: 20px;">11</div></th><td class="s2" dir="ltr">SEX</td><td class="s3" dir="ltr">SPEW documenation refers to the ACS definition. The ACS definition is: Sex:<br>• 1 ≝ Male<br>• 2 ≝ Female</td><td class="freezebar-cell"></td><td class="s2" dir="ltr">sex</td><td class="s4" dir="ltr">The person’s sex. PUMS Description: Sex of person. PUMS original variable name: <span style="font-weight:bold;">SEX</span>. The code is exact match to SPEW SEX:
+• 1 ≝ Male
+• 2 ≝ Female</td><td class="s3" dir="ltr">Using SPEW value as is</td><td class="s6"></td><td class="s6"></td><td class="s7"></td><td class="s4" dir="ltr">Satisfactory translation</td></tr><tr style='height:20px;'><th id="1485576084R11" style="height: 20px;" class="row-headers-background"><div class="row-header-wrapper" style="line-height: 20px;">12</div></th><td class="s2" dir="ltr">AGEP</td><td class="s3" dir="ltr">SPEW documenation refers to the ACS definition. The ACS definition is: Age:<br>• 00 ≝ Under 1 year <br>• 01⋯99  ≝ 1 to 99 years (Top-coded)</td><td class="freezebar-cell"></td><td class="s2" dir="ltr">age</td><td class="s4" dir="ltr">The person’s age. PUMS Description: age. PUMS original variable name: <span style="font-weight:bold;">AGEP. </span>The code is exact match to SPEW AGEP:
+• 00 ≝ Under 1 year 
+• 01⋯99  ≝ 1 to 99 years (Top-coded)</td><td class="s3" dir="ltr">Using SPEW value as is</td><td class="s2" dir="ltr">hh_age</td><td class="s4" dir="ltr">The age of the head of household. PUMS Description: age. Notes: The AGEP variable for the householder (RELATE = <span style="color:#ff0000;">01</span>) in each selected household is the householder age. It is attached to the [prefix]_synth_households.txt file because this field was used in selecting households in the IPF procedure. PUMS original variable name: <span style="font-weight:bold;">AGEP</span>. The code is exact match to SPEW AGEP:
+• 00 ≝ Under 1 year 
+• 01⋯99  ≝ 1 to 99 years (Top-coded)</td><td class="s3" dir="ltr">Using SPEW value as is</td><td class="s5" dir="ltr">Satisfactory translation
 
-For the Synthia Person sporder variable, there is no information in SPEW.US to be able to translate to the variable so that the tool has to generate it as the table below.
+According to the data, both SPEW and Synthia removed leading 0, e.g. they used 1 instead of 01.
 
-**Table: the Synthia variable required generation**
+For Household translation, we used the person with SPEW RELP=0 (Reference person) as the head of household. 
+We found inconsistencies in the Synthia documentation for this variable. According to the data, the  head of household is the person with <span style="color:#0000ff;">RELATE = 0 (Reference person) </span>not <span style="color:#ff0000;">RELATE = 1 (Husband/wife)</span>.</td></tr><tr style='height:20px;'><th id="1485576084R12" style="height: 20px;" class="row-headers-background"><div class="row-header-wrapper" style="line-height: 20px;">13</div></th><td class="s2" dir="ltr">RELP</td><td class="s3" dir="ltr">SPEW documenation refers to the ACS definition. The ACS definition is: Relationship:
+• 00 ≝ Reference person
+• 01 ≝ Husband/wife
+<span style="color:#ff0000;">• 02 ≝ Biological son or daughter
+• 03 ≝ Adopted son or daughter
+• 04 ≝Stepson or stepdaughter
+• 05 ≝ Brother or sister
+• 06 ≝ Father or mother
+• 07 ≝ Grandchild
+• 08 ≝ Parent-in-law
+• 09 ≝ Son-in-law or daughter-in-law
+• 10 ≝ Other relative
+• 11 ≝ Roomer or boarder
+• 12 ≝ Housemate or roommate
+• 13 ≝ Unmarried partner 
+• 14 ≝ Foster child 
+• 15 ≝ Other nonrelative
+• 16 ≝ Institutionalized group quarters population
+• 17 ≝ Noninstitutionalized group quarters population</span></td><td class="freezebar-cell"></td><td class="s2" dir="ltr">relate</td><td class="s4" dir="ltr">The relationship of the person to the household. PUMS Description: Household relationship. PUMS original variable name: <span style="font-weight:bold;">RELATE</span>:
+• 00 ≝ Reference person
+• 01 ≝ Husband/wife
+• <span style="color:#ff0000;">02 ≝ son or daughter
+• 03 ≝ Brother or sister
+• 04 ≝ Father or mother
+• 05 ≝ Grandchild
+• 06 ≝ In-law
+• 07 ≝ Other relative
+• 08 ≝ Roomer or boarder
+• 09 ≝ Housemate or roommate
+• 10 ≝ Unmarried partner 
+• 11 ≝ Foster child 
+• 12 ≝ Other nonrelative
+• 13 ≝ Institutionalized group quarters population
+• 14 ≝ Noninstitutionalized group quarters population</span></td><td class="s8" dir="ltr">Using SPEW value as is</td><td class="s6" dir="ltr"></td><td class="s6"></td><td class="s9" dir="ltr">Only the record with SPEW RELP=0 (Reference person) is used to translate into Households. The rests are ignored.</td><td class="s5" dir="ltr">Spew2Synthia-1.2.0-1.4 has a wrong translation. The incorrect translation is documented in <span style="color:#ff0000;">red </span>text in defintion columnes of this row.
 
-|[Synthia Person](https://github.com/midas-isg/data-format-repository/wiki/Synthia-File-Formats#synthia-person-file-format) variable (destination)|Translation
-|:--|:--
-|sporder|starting from 1 and counting up for people who live in the same household (the same SYNTHETIC_HID)
+According to the data, both SPEW and Synthia removed leading 0, e.g. they used 0 instead of 00.</td></tr><tr style='height:20px;'><th id="1485576084R13" style="height: 20px;" class="row-headers-background"><div class="row-header-wrapper" style="line-height: 20px;">14</div></th><td class="s2" dir="ltr">RAC1P</td><td class="s3" dir="ltr">SPEW documenation refers to the ACS definition. The ACS definition is: Recoded detailed race code:<br>• 1 ≝ White alone<br>• 2 ≝ Black or African American alone<br>• 3 ≝ American Indian alone<br>• 4 ≝ Alaska Native alone<br>• 5 ≝ American Indian and Alaska Native tribes specified; or American Indian or Alaska Native, not specified and no other races<br>• 6 ≝ Asian alone<br>• 7 ≝ Native Hawaiian and Other Pacific Islander alone<br>• 8 ≝ Some Other Race alone<br>• 9 ≝ Two or More Races</td><td class="freezebar-cell"></td><td class="s2" dir="ltr">race</td><td class="s4" dir="ltr">The persons coded race. PUMS Description: Recoded detailed race code. PUMS original variable name: <span style="font-weight:bold;">RAC1P</span>. The code is exact match to SPEW RAC1P:
+• 1 ≝ White alone
+• 2 ≝ Black or African American alone
+• 3 ≝ American Indian alone
+• 4 ≝ Alaska Native alone
+• 5 ≝ American Indian and Alaska Native tribes specified; or American Indian or Alaska Native, not specified and no other races
+• 6 ≝ Asian alone
+• 7 ≝ Native Hawaiian and Other Pacific Islander alone
+• 8 ≝ Some Other Race alone
+• 9 ≝ Two or More Races</td><td class="s3" dir="ltr">Using SPEW value as is</td><td class="s2" dir="ltr">hh_race</td><td class="s4" dir="ltr">The coded race of the householder. PUMS Description: Recoded detailed race code. Notes: The RAC1P variable for the householder (RELATE = <span style="color:#ff0000;">01</span>) in each selected household is determined to be the race of the household. Even though this is a person-level characteristic, it was used at the household level to enable the use of race as a selection category in the IPF procedure. PUMS original variable name: <span style="font-weight:bold;">RAC1P</span>. The code is exact match to SPEW RAC1P:
+• 1 ≝ White alone
+• 2 ≝ Black or African American alone
+• 3 ≝ American Indian alone
+• 4 ≝ Alaska Native alone
+• 5 ≝ American Indian and Alaska Native tribes specified; or American Indian or Alaska Native, not specified and no other races
+• 6 ≝ Asian alone
+• 7 ≝ Native Hawaiian and Other Pacific Islander alone
+• 8 ≝ Some Other Race alone
+• 9 ≝ Two or More Races</td><td class="s3" dir="ltr">Using SPEW value as is</td><td class="s5" dir="ltr">Satisfactory translation
 
+For Household translation, we used the person with SPEW RELP=0 (Reference person) as the householder. 
+We found inconsistencies in the Synthia documentation for this variable. According to the data, the householder is the person with <span style="color:#0000ff;">RELATE = 0 (Reference person)</span> not <span style="color:#ff0000;">RELATE = 1 (Husband/wife)</span>.</td></tr><tr style='height:20px;'><th id="1485576084R14" style="height: 20px;" class="row-headers-background"><div class="row-header-wrapper" style="line-height: 20px;">15</div></th><td class="s2" dir="ltr">SYNTHETIC_PID</td><td class="s3" dir="ltr">Unique ID for SPEW generated person</td><td class="freezebar-cell"></td><td class="s2" dir="ltr">sp_id</td><td class="s4" dir="ltr">A numeric identifier that uniquely identifies households, persons, schools, workplaces, group quarters locations and group quarters residents throughout the entire 2010 U.S. Synthetic Population. Numeric values.</td><td class="s3" dir="ltr">Using SPEW value as is</td><td class="s6"></td><td class="s6"></td><td class="s7"></td><td class="s4" dir="ltr">Satisfactory translation</td></tr><tr style='height:20px;'><th id="1485576084R15" style="height: 20px;" class="row-headers-background"><div class="row-header-wrapper" style="line-height: 20px;">16</div></th><td class="s2" dir="ltr">school_id</td><td class="s3" dir="ltr">School ID. Links the school and person files</td><td class="freezebar-cell"></td><td class="s2" dir="ltr">sp_school_id</td><td class="s4" dir="ltr">Identifier of the school to which this person is assigned. If the person is not assigned to a school, then this field will be blank.</td><td class="s3" dir="ltr">Using SPEW value as is</td><td class="s6"></td><td class="s6"></td><td class="s7"></td><td class="s4" dir="ltr">Satisfactory translation</td></tr><tr style='height:20px;'><th id="1485576084R16" style="height: 20px;" class="row-headers-background"><div class="row-header-wrapper" style="line-height: 20px;">17</div></th><td class="s2" dir="ltr">workplace_id</td><td class="s3" dir="ltr">Workplace ID. Links workplace and <span style="color:#ff0000;">school </span>files</td><td class="freezebar-cell"></td><td class="s2" dir="ltr">sp_work_id</td><td class="s4" dir="ltr">Identifier of the workplace to which this person is assigned. If the person is not assigned to a workplace, then this field will be blank. This identifier consists of state, county, tract, and block group FIPS codes and a unique serial number added as a suffix. </td><td class="s3" dir="ltr">Using SPEW value as is</td><td class="s6"></td><td class="s6"></td><td class="s7"></td><td class="s4" dir="ltr">Satisfactory translation
+
+We think the defintion of the workplace_id variable should be: Workplace ID. Links workplace and <span style="color:#0000ff;">person </span>files</td></tr><tr style='height:20px;'><th id="1485576084R17" style="height: 20px;" class="row-headers-background"><div class="row-header-wrapper" style="line-height: 20px;">18</div></th><td class="s10"></td><td class="s7"></td><td class="freezebar-cell"></td><td class="s2" dir="ltr">sporder</td><td class="s4" dir="ltr">unique serial number assigned to persons within each household</td><td class="s9" dir="ltr">Automatically generated: starts at 1 and increments according to the number of people who live in the same household (the same SYNTHETIC_HID)</td><td class="s6"></td><td class="s6"></td><td class="s7"></td><td class="s4" dir="ltr">Satisfactory translation</td></tr></tbody></table>
+
+The above table is available in the below format:
+- [Google Sheets (online and comment-able)](https://docs.google.com/spreadsheets/d/17_UoRdmMN9pXWhsFAj8P--Fc_LpNRcbE90MIuxFLkmc/edit#gid=1485576084)
+- [Online web page](https://docs.google.com/spreadsheets/d/17_UoRdmMN9pXWhsFAj8P--Fc_LpNRcbE90MIuxFLkmc/pubhtml?gid=1485576084&single=true)
+- [Comma-separated values (.csv)](https://docs.google.com/spreadsheets/d/17_UoRdmMN9pXWhsFAj8P--Fc_LpNRcbE90MIuxFLkmc/pub?gid=1485576084&single=true&output=csv)
+- [PDF Document (.pdf)](https://docs.google.com/spreadsheets/d/17_UoRdmMN9pXWhsFAj8P--Fc_LpNRcbE90MIuxFLkmc/pub?gid=1485576084&single=true&output=pdf)
