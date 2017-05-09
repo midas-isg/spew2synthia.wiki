@@ -14,10 +14,10 @@ The below diagram summarizes The issues of translation of [[Record Types|Termino
 
 |Synthia|Status
 |:---|:---
-|[People](https://github.com/midas-isg/data-format-repository/wiki/Synthia-File-Formats#synthia-person-file-format)|Improvable: SPEW.US lacks of **block group** information but this is acceptable for PHIL.
-|[Households](https://github.com/midas-isg/data-format-repository/wiki/Synthia-File-Formats#synthia-household-file-format)|Improvable: SPEW.US lacks of **block group** information but this is acceptable for PHIL.
-|[Group Quarters People](https://github.com/midas-isg/data-format-repository/wiki/Synthia-File-Formats#synthia-group-quarters-people-file-format)|Improvable: SPEW.US puts all **people who live in a Group Quarters unit** as people who live in a household but this is acceptable for PHIL.
-|[Group Quarters](https://github.com/midas-isg/data-format-repository/wiki/Synthia-File-Formats#synthia-group-quarters-file-format)|Improvable: SPEW.US puts **Group Quarters units** as households but this is acceptable for PHIL.
+|[People](https://github.com/midas-isg/data-format-repository/wiki/Synthia-File-Formats#synthia-person-file-format)|Improvable: SPEW.US lacks **block group** information but this is acceptable for PHIL.
+|[Households](https://github.com/midas-isg/data-format-repository/wiki/Synthia-File-Formats#synthia-household-file-format)|Improvable: SPEW.US lacks **block group** information but this is acceptable for PHIL.
+|[Group Quarters People](https://github.com/midas-isg/data-format-repository/wiki/Synthia-File-Formats#synthia-group-quarters-people-file-format)|Improvable: SPEW.US places all **people who live in a Group Quarters unit** into a household but this is acceptable for PHIL.
+|[Group Quarters](https://github.com/midas-isg/data-format-repository/wiki/Synthia-File-Formats#synthia-group-quarters-file-format)|Improvable: SPEW.US assigns **Group Quarters units** as households but this is acceptable for PHIL.
 
 For more details how SPEW.US People are translated into different Synthia Record Types, see [[SPEW.US People to Synthia|SPEW.US-People-to-Synthia]].
 
@@ -26,7 +26,7 @@ SPEW.US Public and Private School Record Types are translated into:
 
 |Synthia|Status
 |:---|:---
-|[Schools](https://github.com/midas-isg/data-format-repository/wiki/Synthia-File-Formats#synthia-school-file-format)|Improvable: SPEW.US Private Schools lack of geographic information but this is acceptable for PHIL. PHIL does not use any of school address, number of students in different levels, NCES information, and state + county FIPS code at all so that their values can be empty.
+|[Schools](https://github.com/midas-isg/data-format-repository/wiki/Synthia-File-Formats#synthia-school-file-format)|Improvable: SPEW.US Private Schools lack location information but this is acceptable for PHIL. PHIL does not use school address, number of students, NCES information, or state + county FIPS code information so that these values can be empty.
 
 For more details how SPEW.US Public and Private Schools are translated into Synthia Record Types, see [[SPEW.US Schools to Synthia|SPEW.US-Schools-and-Workplaces-to-Synthia#spewus-schools-to-synthia-schools]].
 
