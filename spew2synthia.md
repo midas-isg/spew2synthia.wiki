@@ -1,5 +1,5 @@
 # Translation overview
-The below diagram summarizes how Spew2synthia translates from [[Record Types|Terminology#record-type]] of [[SPEW.US|Terminology#spewus]] into [[Synthia|Terminology#synthia]] Record Types.
+The diagram below summarizes how Spew2synthia translates from [[Record Types|Terminology#record-type]] of [[SPEW.US|Terminology#spewus]] into [[Synthia|Terminology#synthia]] Record Types.
 
 |![SPEW to Synthia](https://docs.google.com/drawings/d/174Wit54P8LzkypAI66R0MegNeikpkHKPasXfnzO6Saw/pub?w=1127&h=881) |
 |:---|
@@ -27,7 +27,7 @@ Spew2synthia uses the following Record Types of [[SPEW.US|Terminology#spewus]] a
 
 
 ## Synthia as output
-Synthia has only one category, U.S. Synthetic Population 2010 Version 1.0. It has 14 Record Types. 
+Synthia has only one type of output -- U.S. Synthetic Population 2010 Version 1.0. It has 14 Record Types. 
 
 ### Supported Synthia Record Types
 Spew2synthia supports only the following Record Types:
@@ -39,7 +39,7 @@ Spew2synthia supports only the following Record Types:
 6. [Workplaces](https://github.com/midas-isg/data-format-repository/wiki/Synthia-File-Formats#synthia-workplace-file-format)
 
 ### Unsupported Synthia Record Types
-Spew2synthia does not support the following Record Types:
+Spew2synthia does not output the following Record Types:
 1. Age Compare
 2. Income Compare
 3. Metadata
@@ -66,7 +66,7 @@ SPEW.IPUMS People Record Types are translated into:
 - Synthia **Households**
 - Synthia **Group Quarters**
 
-Note that SPEW.IPUMS Households do not have a direct translation to any Synthia Record Types especially Household Record Type because they lack of information about Household Income (hh_income), Householder Age (hh_age) and Householder Race (hh_race). However all information about Household used in Synthia Household Record Types can be found in SPEW.IPUMS People. For more details how SPEW.IPUMS People classified and translated into different Synthia Record Types, see [[SPEW.IPUMS People to Synthia|SPEW.IPUMS-People-to-Synthia]].
+Note that SPEW.IPUMS Households does not have a direct translation to any Synthia Record Types especially Household Record Type because they lack of information about Household Income (hh_income), Householder Age (hh_age) and Householder Race (hh_race). However all information about Household used in Synthia Household Record Types can be found in SPEW.IPUMS People. For more details how SPEW.IPUMS People classified and translated into different Synthia Record Types, see [[SPEW.IPUMS People to Synthia|SPEW.IPUMS-People-to-Synthia]].
 
 ## SPEW.US to Synthia
 ### SPEW.US People to Synthia
@@ -76,7 +76,7 @@ SPEW.US People Record Types are translated into:
 - Synthia **Households**
 - Synthia **Group Quarters**
 
-Note that SPEW.US Households do not have a direct translation to any Synthia Record Types especially Household Record Type because they lack of information about Household Income (hh_income), Householder Age (hh_age) and Householder Race (hh_race). However all information about Household used in Synthia Household Record Types can be found in SPEW.US People. For more details how SPEW.US People are classified and translated into different Synthia Record Types, see [[SPEW.US People to Synthia|SPEW.US-People-to-Synthia]].
+Note that SPEW.US Households does not have a direct translation to any Synthia Record Types especially Household Record Type because they lack of information about Household Income (hh_income), Householder Age (hh_age) and Householder Race (hh_race). However all information about Household used in Synthia Household Record Types can be found in SPEW.US People. For more details how SPEW.US People are classified and translated into different Synthia Record Types, see [[SPEW.US People to Synthia|SPEW.US-People-to-Synthia]].
 
 ### SPEW.US Schools to Synthia
 SPEW.US Public and Private School Record Types are translated into:
