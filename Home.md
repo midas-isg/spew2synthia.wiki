@@ -6,6 +6,6 @@ The objective of this translation is to allow SPEW synthetic ecosystems to be us
 Translated results (Synthia synthetic ecosystems) are available on the [Olympus Cluster](https://www.psc.edu/resources/computing/olympus) and via the [MIDAS Digital Commons (MDC)](http://epimodels.org/apps/mdc).
 
 # Contents
-- [[How it work|spew2synthia]]
+- [[How it works|spew2synthia]]
 - [How to reproduce the translation](https://github.com/midas-isg/spew2synthia/blob/master/README.md)
 - [[Issues with PHIL|Issues-with-PHIL]]
