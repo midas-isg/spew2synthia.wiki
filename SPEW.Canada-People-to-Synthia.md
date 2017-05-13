@@ -1,1 +1,0 @@
-[[SPEW.Canada|Terminology#spewcanada]] People version 1.2.0 contains some person information and some housing information. Unlike People Record Type of other categories, SPEW.Canada People contain no Group Quarters information. Hence, they can be translated into [[Synthia|Terminology#synthia]] People and Synthia Households only.
